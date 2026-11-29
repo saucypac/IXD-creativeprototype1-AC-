@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wind Over a Meadow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Wind Over a Meadow</h1>
+    <p>A p5.js sketch that uses a wind vector to bend grass and carry seeds across a meadow.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Process</h2>
+
+      <article>
+        <h3>Stage 1: Draw the meadow</h3>
+        <img src="assets/stage 1.png" alt="A sunset over layered hills and still grass">
+        <p>I drew the sun, hills, and grass using simple shapes and curves. I kept the background still so the movement of the grass and seeds would stand out.</p>
+      </article>
+
+      <article>
+        <h3>Stage 2: Add the wind vector and controls</h3>
+        <img src="assets/stage 2.png" alt="The meadow sketch with wind strength and direction sliders">
+        <p>I used a <code>p5.Vector</code> to represent the wind. One slider sets its strength, and another sets its direction. At 0° the vector points right, and at 180° it points left.</p>
+      </article>
+
+      <article>
+        <h3>Stage 3: Make the grass bend</h3>
+        <video src="assets/stage 3.mp4" controls playsinline preload="metadata"
+               aria-label="Grass bending in the wind"></video>
+        <p>Each blade is a Bézier curve with a fixed root. Its tip gradually moves toward a position calculated from the wind vector. I varied the flexibility and response speed so the blades would bend at different rates.</p>
+      </article>
+
+      <article>
+        <h3>Stage 4: Add drifting seeds</h3>
+        <video src="assets/stage 4.mp4" controls playsinline preload="metadata"
+               aria-label="Seeds drifting across the meadow"></video>
+        <p>The same wind vector changes the seeds’ velocity. Gravity pulls them downward, and drag limits their speed. When seeds leave the canvas, they wrap around to the other side.</p>
+      </article>
+
+      <article>
+        <h3>Stage 5: Add gusts</h3>
+        <video src="assets/stage 5.mp4" controls playsinline preload="metadata"
+               aria-label="The meadow responding to changing wind gusts"></video>
+        <p>I used <code>noise()</code> to vary the wind strength smoothly over time. The gustiness slider controls how much it varies, so the grass can bend and relax while the seeds speed up and slow down.</p>
+      </article>
+
+      <article>
+        <h3>Stage 6: Add seed streaks</h3>
+        <video src="assets/stage 6.mp4" controls playsinline preload="metadata"
+               aria-label="Seed streaks showing the direction of motion"></video>
+        <p>I drew a short line behind each seed using its current velocity. Faster seeds leave longer streaks, making their speed and direction easier to see.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Reflection</h2>
+      <p>I wanted the movement to feel familiar. The grass stays rooted and takes a moment to bend, while the seeds move freely through the same gust. I exaggerated the grass’s sideways lean and lowered the tips during stronger bends so the wind’s effect would be visible across the meadow.</p>
+      <p>One Bézier curve per blade was enough to suggest a flexible plant. The seed streaks show motion using only the current velocity, so I could draw them without storing previous positions. Wrapping the seeds around the canvas kept the scene populated throughout the recording.</p>
+    </section>
+
+    <section>
+      <h2>Final recording</h2>
+      <video src="assets/finalrecording.mp4" controls playsinline preload="metadata"
+             aria-label="Final recording of Wind Over a Meadow"></video>
+      <!-- Replace this URL with your p5.js sketch share link. -->
+      <p><a href="https://editor.p5js.org/no360717/full/dboZO6UHC/">My p5.js sketch</a></p>
+    </section>
+  </main>
+</body>
+</html>
