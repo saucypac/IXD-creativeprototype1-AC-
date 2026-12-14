@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #181823;
+  background: #fff;
+}
+
+body { margin: 0; line-height: 1.65; }
+.page { width: min(46rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { padding-block: 3.5rem 2rem; border-bottom: 1px solid #dddde8; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.025em; }
+h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 4rem); }
+h2 { margin-bottom: 1.5rem; font-size: 1.9rem; }
+h3 { margin: 0 0 0.8rem; font-size: 1.25rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+a { color: #35278e; text-underline-offset: 0.22em; }
+a:focus-visible { outline: 2px solid #35278e; outline-offset: 4px; }
+section { margin-block: 2.75rem; }
+article { margin-bottom: 2.5rem; }
+p { max-width: 67ch; }
+video { display: block; width: 100%; max-height: 75vh; background: #10111d; border-radius: 0.4rem; }
+video[hidden] { display: none; }
+.media-note { margin: 0; padding: 1.25rem; background: #f3f2fb; border-radius: 0.4rem; }

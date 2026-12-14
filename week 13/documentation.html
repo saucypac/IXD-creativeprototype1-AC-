@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Body Is the Instrument | Process</title>
+  <link rel="stylesheet" href="documentation.css">
+  <script defer src="documentation.js"></script>
+</head>
+<body>
+  <header class="page">
+    <h1>Your Body Is the Instrument</h1>
+    <p>At concerts, I find myself watching how the crowd moves when the music changes. This p5.js project turns that relationship around by letting a dancer change the music and visuals with their movement.</p>
+    <nav aria-label="Documentation sections">
+      <a href="#process">Process</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#final">Final project</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section id="process">
+      <h2>Process</h2>
+
+      <article>
+        <h3>01. Test the first movement response</h3>
+        <video controls playsinline preload="metadata" src="Assets/phase%201.mp4" aria-label="Phase 1 prototype recording"></video>
+        <p>The early prototype, titled <em>The Crowd Is the Instrument</em>, starts with a quiet circle and a small camera preview. When I move my hands, a short wrist trail appears. I used this test to see whether I could connect a gesture to something visible on screen.</p>
+        <p>Seeing the trail appear made the gesture feel tangible. That became the visual cue I wanted to keep as the rest of the scene developed.</p>
+      </article>
+
+      <article>
+        <h3>02. Follow movement through a full session</h3>
+        <video controls playsinline preload="metadata" src="Assets/phase%202.mp4" aria-label="Phase 2 prototype recording"></video>
+        <p>This recording goes from camera setup to the performance and an early results chart. The circle grows and the wrist trails appear as I move. After I slow down and press Stop, the first chart shows movement and music layers tapering off across the session.</p>
+        <p>The chart gave me a reason to test stillness as well as movement. I wanted the layers to settle gradually, so the end of a gesture would feel like part of the music.</p>
+      </article>
+
+      <article>
+        <h3>03. Refine framing and wrist trails</h3>
+        <video controls playsinline preload="metadata" src="Assets/phase%203.mp4" aria-label="Phase 3 prototype recording"></video>
+        <p>The setup screen gives me a larger mirrored preview before I begin. During the performance, I sweep one arm and then both arms to see how well the cyan and pink trails follow the gestures. Bright endpoints make it easier to see where each tracked wrist is.</p>
+        <p>I narrowed the interaction to one dancer’s upper body. That made it practical to test the arm gestures in a webcam setup and spend more time refining their response.</p>
+      </article>
+
+      <article>
+        <h3>04. Introduce the experience and show the sound fading</h3>
+        <video controls playsinline preload="metadata" src="Assets/phase%204.mp4" aria-label="Phase 4 prototype recording"></video>
+        <p>I moved the explanation into a centered sequence, one sentence at a time, so the viewer encounters the idea before the controls. The recording then shows calibration, a movement test, and a dedicated results screen. Near the 16-second mark on its chart, movement drops and the shaded region shows the added sound layers fading.</p>
+        <p>I wanted the beginning to give the dancer a reason to move and the ending to give them a chance to reflect. The short instructions and dedicated results screen gave those moments their own space.</p>
+      </article>
+
+      <article id="phase-5">
+        <h3>05. Bring the final sound and visuals together</h3>
+        <video controls playsinline preload="metadata" src="Assets/phase%205.mp4" aria-label="Phase 5 recording of the final experience"></video>
+        <p>The final recording goes from camera setup and onboarding to the finished visualizer and session chart. I replaced the central glow with a circular waveform, rotating broken rings, and horizontal waves, with the wrist trails still visible above them. The 124 BPM melodic-house backing track gives the dancer a steady kick and offbeat bass from the start.</p>
+        <p>The final chart shows two distinct releases after bursts of movement. As the cyan movement line falls, the pink sound-influence line trails it and purple shading marks the fade.</p>
+        <p>The early melody felt too sparse to invite dancing, so I made the house beat audible from the start. I gave the music and the dancer separate visual roles: the circular waveform follows the audio, and the colored trails follow the wrists.</p>
+      </article>
+    </section>
+
+    <section id="prototype">
+      <h2>Prototype focus</h2>
+      <h3>Look and feel</h3>
+      <p>I treated the performance screen like a small light show. The blue backdrop, rotating rings, and bright waveform give the music a visible pulse. The wrist trails let a dancer see their own contribution within that scene.</p>
+      <h3>Technical implementation</h3>
+      <p>MoveNet tracks the shoulders, elbows, and wrists through the webcam. The sketch scales movement by shoulder width and uses a short calibration to tune its sensitivity. Tone.js schedules the backing track at 124 BPM. Smooth motion brings in chords, sharper gestures add accents, and consistent timing brings the groove forward. At the end, the chart shows motion and how much the movement-controlled layers rose above the backing track.</p>
+      <h3>Role in life</h3>
+      <p>I imagine this as a short, solo experience at an interactive exhibit or at home with a webcam and headphones. It gives someone a way to explore the exchange I notice at concerts: hearing a beat, moving with it, then hearing the music respond. I limited the prototype to one dancer and one arrangement so I could complete the experience from camera setup through the final chart.</p>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <p>I changed directions several times before landing on this project. I started with a wind simulation where grass and seeds responded to the same force. Then I revisited what I enjoyed about researching the Rivian app: listening to what owners struggled with and figuring out why it mattered. That led me to a driving sketch about how different songs change the feeling of the same road. I liked the question about music and attention, but I had to decide in advance how the car would behave for each song. I wanted to give the person experiencing the piece more room to shape what happened.</p>
+      <p>I went back to my <em>Discrete Musical Expansion</em> project, where finger gestures controlled how much of the arrangement you heard. Using the upper body for this version let me keep the idea of building up music in layers and connect it to something I actually notice at concerts: the way people respond to a beat through their whole body.</p>
+      <p>My starting point was the feeling of watching a crowd find a shared rhythm. I wanted to give a single dancer a version of that exchange. The music offers a steady beat, while the dancer can change how full the arrangement sounds. Small or offbeat gestures still matter because they can leave a trail or bring in a different texture.</p>
+      <p>I aimed for a believable connection between motion and response, then exaggerated the visuals so that connection would be easy to see. A wrist leaves a ribbon, the waves spread as movement builds, and layers linger briefly after the dancer slows down. Those choices made the experience feel more expressive than a direct frame-by-frame mapping.</p>
+      <p>A few shortcuts made the interaction manageable. I tracked six upper-body joints, used shoulder width to put movement on a common scale, and treated consistent timing across several gestures as a cue for the groove. Tone.js keeps the instruments on a shared clock while their levels fade independently.</p>
+      <p>In my own tests, the visuals were easier to notice than the music. When I moved my wrist, I could see the trail follow it immediately. The musical layers built up and faded more gradually, so it took longer to hear which sound had changed and connect it to a gesture. I like that gradual response musically, but it makes the interaction harder to read on a first try.</p>
+      <p>Next, I’d let a few people try two short sessions with the same backing track and visuals. In one, movement would change the mix as it does now. In the other, the mix would stay steady. I’d alternate which version people try first, watch whether they repeat a gesture or start moving more in time after a layer enters, and ask what they heard change and whether it affected how they moved. The chart shows how the sketch responds to the dancer. This test would help me see whether the dancer responds to the music in return.</p>
+    </section>
+
+    <section id="final">
+      <h2>Final project</h2>
+      <p><a href="#phase-5">Watch the final demo in Phase 5</a></p>
+      <p><a href="https://editor.p5js.org/no360717/full/txY2iOW5z">Open the interactive p5.js sketch</a></p>
+    </section>
+  </main>
+</body>
+</html>
